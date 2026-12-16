@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#000000">
+    <title>due204@debian:~$ | Walter Corach</title>
+    <meta name="description" content="Portafolio de Walter Corach: estudiante de Ingeniería en Informática, desarrollo de software, GNU/Linux y electrónica. Interfaz estilo terminal.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Walter Corach | Portafolio">
+    <meta property="og:description" content="Desarrollo de software, GNU/Linux y electrónica, en una terminal interactiva.">
+    <meta property="og:locale" content="es_AR">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23000'/%3E%3Ctext x='8' y='44' font-size='36' font-family='monospace' fill='%2300ff00'%3E%26gt%3B_%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Aplica el tema guardado antes de pintar, para evitar un destello del color por defecto -->
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('theme');
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+        } catch (e) { /* sin almacenamiento: se usa el tema por defecto */ }
+    </script>
+</head>
+<body>
+    <h1 id="title">Bienvenidos</h1>
+
+    <main class="terminal">
+        <noscript>
+            <p>Este portafolio es una terminal interactiva y necesita JavaScript.</p>
+            <p>
+                Walter Corach, estudiante de Ingeniería en Informática.<br>
+                Email: <a href="mailto:due204@gmail.com">due204@gmail.com</a><br>
+                GitHub: <a href="https://github.com/due204">https://github.com/due204</a><br>
+                LinkedIn: <a href="https://www.linkedin.com/in/due204/">https://www.linkedin.com/in/due204/</a><br>
+                CV: <a href="src/cv.pdf">src/cv.pdf</a>
+            </p>
+        </noscript>
+
+        <div id="output" class="output" role="log" aria-live="polite"></div>
+
+        <div class="prompt">
+            <span id="promptLabel" class="ps1" aria-hidden="true"></span>
+            <div class="inputwrap">
+                <input
+                    type="text"
+                    id="commandInput"
+                    aria-label="Línea de comandos"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    enterkeyhint="send"
+                    autofocus>
+                <span id="cursor" class="cursor" aria-hidden="true"></span>
+                <span id="measure" class="measure" aria-hidden="true">MMMMMMMMMM</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span id="footerLabel">Comandos más usados:</span>
+        <button type="button" class="cmd" data-key="info" data-cmd="info">info</button>
+        <button type="button" class="cmd" data-key="projects" data-cmd="proyectos">proyectos</button>
+        <button type="button" class="cmd" data-key="studies" data-cmd="estudios">estudios</button>
+        <button type="button" class="cmd" data-key="skills" data-cmd="habilidades">habilidades</button>
+        <button type="button" class="cmd" data-key="contact" data-cmd="contacto">contacto</button>
+        <button type="button" class="cmd" data-key="help" data-cmd="ayuda">ayuda</button>
+        <button type="button" class="cmd" data-key="cv" data-cmd="cv">cv</button>
+        <button type="button" class="cmd" data-key="clear" data-cmd="clear">clear</button>
+    </footer>
+
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
